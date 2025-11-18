@@ -7,15 +7,20 @@ const Preview = (props) => {
   return (
     <MainDiv>
       {text.map((data, index) => {
-        let color, bgColor;
+        let color;
 
         if (index < props.userInput.length) {
-          bgColor =
-            data === props.userInput[index] ? "transparent" : "hsl(0,100%,50%)";
-          color = data === props.userInput[index] ? "hsl(158,100%,50%)" : null;
+        
+            // data === props.userInput[index] ? "transparent" : "hsl(0,100%,50%)";
+          if(data == props.userInput[index]){
+            color = "hsl(158, 100%, 50%)";
+            
+          }else{
+            color = "hsl(0,100%,50%)";
+            
+          }
         }
-
-        return (
+        return (    
           <span
             className="textSize"
             key={index}

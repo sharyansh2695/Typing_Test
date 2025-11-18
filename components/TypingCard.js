@@ -86,15 +86,15 @@ function TypingCard({ homepageCallback }) {
     const currentChar = text[value.length - 1];
     const typedChar = value[value.length - 1];
 
-    if (typedChar !== currentChar) {
-      // ❌ Stop typing on wrong input
-      setLocked(true);
-      setErrorMsg("❌ Typing stopped — incorrect character entered!");
-      clearInterval(intervalRef.current);
-      setFinished(true);
-      handleSaveResult();
-      return;
-    }
+    // if (typedChar !== currentChar) {
+    //   // ❌ Stop typing on wrong input
+    //   setLocked(true);
+    //   setErrorMsg("❌ Typing stopped — incorrect character entered!");
+    //   clearInterval(intervalRef.current);
+    //   setFinished(true);
+    //   handleSaveResult();
+    //   return;
+    // }
 
     setUserInput(value);
     setSymbols(countCorrectSymbols(value, text));
