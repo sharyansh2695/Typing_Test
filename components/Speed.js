@@ -1,40 +1,34 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import styled from "styled-components";
 import { headingAnimationColor, primaryColor } from "../constants/color";
 
 const Speed = (props) => {
-  const elementRef = useRef(null);
-  const [cnt, setCnt] = useState(0); // count seconds elapsed
+  const elementRef = useRef(0);
 
-  // Track how many seconds have passed
-  useEffect(() => {
-    if (props.countDown > 0 && !props.isFinished) {
-      const timer = setInterval(() => {
-        setCnt((prev) => prev + 1);
-      }, 1000);
-
-      return () => clearInterval(timer);
-    }
-  }, [props.countDown, props.isFinished]);
-
-  // Auto-trigger callback when timer finishes
   useEffect(() => {
     if (props.countDown === 0 || props.isFinished) {
-      elementRef.current?.click();
+      elementRef.current.click();
     }
-  }, [props.countDown, props.isFinished]);
+  });
 
-  // Calculate WPM using elapsed time (cnt)
-  const wpm = cnt > 0 ? (props.symbols * 60) / (5 * cnt) : 0;
+  if (props.symbols !== 0 && props.sec !== 0) {
+  const wpm = (props.symbols * 60) / (5 * props.sec);
 
   return (
     <Div isSpeed={wpm >= 50}>
       <h3
-        ref={elementRef}
-        onClick={() => props.typingCardCallback(Math.round(wpm))}
+        ref={elementRef}       
       >
-        {Math.round(wpm)} wpm
+        {/* {Math.round(wpm)} wpm */}
       </h3>
+    </Div>
+  );
+}
+
+
+  return (
+    <Div>
+      {/* <h3>0 wpm</h3> */}
     </Div>
   );
 };

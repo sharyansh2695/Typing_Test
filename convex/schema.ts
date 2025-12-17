@@ -9,25 +9,30 @@ export default defineSchema({
     .index("by_rollNumber", ["rollNumber"])
     .index("by_name", ["name"]),
 
-  // 🆕 New table for typing test content
   paragraphs: defineTable({
-    content: v.string(), // the paragraph text
-    difficulty: v.optional(v.string()), // optional (easy, medium, hard)
+    content: v.string(),
+    difficulty: v.optional(v.string()),
   }),
-  timeSettings: defineTable({
-    duration: v.number(), // in seconds (e.g., 60, 90, etc.)
-    label: v.optional(v.string()), // optional tag like "easy", "medium", "hard"
-  }),
-  results: defineTable({
-  studentId: v.id("students"),
-  paragraphId: v.id("paragraphs"),
-  symbols: v.number(),
-  seconds: v.number(),
-  wpm: v.number(),
-  accuracy: v.optional(v.number()),
-  createdAt: v.string(),
-})
-  .index("by_student", ["studentId"])
-  .index("by_paragraph", ["paragraphId"]),
 
+  timeSettings: defineTable({
+    duration: v.number(),
+    label: v.optional(v.string()),
+  }),
+
+  // Final corrected results table
+  results: defineTable({
+    studentId: v.string(),              // stored as string from localStorage
+    paragraphId: v.id("paragraphs"),
+
+    symbols: v.number(),
+    totalSymbols: v.optional(v.number()), // original number of symbols in the paragraph
+    seconds: v.number(),
+    wpm: v.number(),
+    accuracy: v.number(),
+
+    text: v.optional(v.string()),
+    createdAt: v.string(),
+  })
+    .index("by_student", ["studentId"])
+    .index("by_paragraph", ["paragraphId"]),
 });

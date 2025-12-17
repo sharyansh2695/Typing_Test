@@ -8,19 +8,21 @@ const Preview = (props) => {
     <MainDiv>
       {text.map((data, index) => {
         let color;
+        let bgColor = "transparent";
 
         if (index < props.userInput.length) {
-        
-            // data === props.userInput[index] ? "transparent" : "hsl(0,100%,50%)";
-          if(data == props.userInput[index]){
-            color = "hsl(158, 100%, 50%)";
-            
-          }else{
-            color = "hsl(0,100%,50%)";
-            
+          if (data === props.userInput[index]) {
+            color = "hsl(158, 100%, 50%)"; // Green for correct
+          } else {
+            color = "hsl(0,100%,50%)"; // Red for wrong
           }
+        } else if (index === props.errorIndex) {
+          // Highlight the specific error character
+          color = "hsl(0,100%,70%)"; // Bright red for current error
+          bgColor = "rgba(255, 0, 0, 0.2)"; // Light red background
         }
-        return (    
+
+        return (
           <span
             className="textSize"
             key={index}
